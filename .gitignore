@@ -1,0 +1,31 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archives and generated outputs
+*.zip
+*.tar.gz
+*.skill
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python cache, if contributors add validation scripts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node cache, if contributors add docs tooling
+node_modules/
+.dist/
+dist/
+build/
