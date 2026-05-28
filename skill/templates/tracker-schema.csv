@@ -1,0 +1,43 @@
+section,field_name,field_type,required,example,notes
+Experiment Identity,experiment_id,string,yes,GTM-EXP-0001,Use a stable unique ID across tracker tickets dashboards and readouts
+Experiment Identity,experiment_name,string,yes,Pricing Page Social Proof Test,Use a human-readable name
+Experiment Identity,owner,string,yes,Jane Doe,Accountable DRI
+Experiment Identity,team_or_pod,string,yes,Growth Engineering,Team owning build and decision
+Experiment Identity,status,enum,yes,Intake,"Idea Intake Design Review Build QA Running Paused Readout Shipped Rolled Back Archived"
+Experiment Identity,risk_tier,enum,yes,Medium,Low Medium High
+Experiment Identity,start_date,date,no,2026-06-01,Planned or actual start
+Experiment Identity,end_date,date,no,2026-06-21,Planned or actual end
+Experiment Identity,decision_date,date,no,2026-06-24,Date for ship iterate rollback or archive decision
+Strategy,business_lever,enum,yes,Conversion,"Acquisition Activation Conversion Monetization Retention Expansion Referral Sales Velocity Pipeline Quality Cost Efficiency Trust Safety"
+Strategy,customer_problem,text,yes,Buyers do not understand enterprise security proof before demo request,State the customer buyer or operator pain
+Strategy,hypothesis,text,yes,"If we add enterprise proof above the fold for security-sensitive visitors then demo requests will increase because buyers will trust the product earlier",Use If X for Y then Z because R
+Strategy,decision_to_make,text,yes,Ship social proof module to all enterprise-intent visitors,State what changes after results
+Design,experiment_type,enum,yes,Landing Page AB,Use taxonomy reference
+Design,control_description,text,yes,Current pricing page hero,Describe baseline
+Design,treatment_description,text,yes,Hero with enterprise logos security proof and shortened CTA,Describe variant
+Design,randomization_unit,string,yes,visitor_id,Use unit that receives experience
+Design,eligibility_rules,text,yes,Visitors on pricing page excluding employees and existing customers,Define inclusion and exclusion
+Design,exposure_trigger,string,yes,pricing_page_viewed,Only log when subject can perceive treatment
+Design,allocation,string,yes,50/50,Include A/B/N split
+Design,overlap_policy,text,no,Exclude from concurrent pricing tests,Describe collision handling
+Measurement,primary_metric,string,yes,demo_request_rate,One decision metric
+Measurement,primary_formula,text,yes,demo_requests / exposed_visitors,Include numerator denominator filters and window
+Measurement,secondary_metrics,text,no,cta_click_rate form_start_rate form_completion_rate,Comma-separated list
+Measurement,guardrail_metrics,text,yes,bounce_rate page_latency lead_quality unsubscribe_rate,Comma-separated list
+Measurement,diagnostic_metrics,text,yes,exposures assignment_ratio event_volume crm_sync_success,Comma-separated list
+Measurement,data_sources,text,yes,event_pipeline warehouse crm,Use abstract names or vendor names if known
+Measurement,mde,string,no,5% relative lift,Minimum detectable effect
+Measurement,sample_size_plan,text,no,Need 20000 eligible visitors for 80% power,Include power assumptions if available
+Implementation,feature_flag_or_campaign_id,string,no,pricing_social_proof_v1,Can be feature flag campaign tag or experiment key
+Implementation,event_names,text,yes,experiment_exposed pricing_page_viewed demo_requested,List all required events
+Implementation,qa_owner,string,yes,Growth Engineer,Person accountable for tracking QA
+Implementation,privacy_review,string,yes,Not applicable or approved,Document consent and compliance status
+Implementation,seo_review,string,no,Canonical OK 302 only no cloaking,Required for URL tests
+Implementation,rollback_plan,text,yes,Disable feature flag and revert module,Define rollback mechanism
+Monitoring,stop_criteria,text,yes,Rollback if qualified demo rate drops 10% or page latency increases 20%,Include guardrail thresholds
+Monitoring,health_checks,text,yes,SRM exposure logging contamination event volume,Required before readout
+Results,primary_result,text,no,TBD,Fill after analysis
+Results,guardrail_result,text,no,TBD,Fill after analysis
+Results,decision,enum,no,TBD,Ship Iterate Rollback Keep Running Retest Archive
+Results,learning,text,no,TBD,Reusable learning for library
+Results,next_action,text,no,TBD,Follow-up owner and next experiment
