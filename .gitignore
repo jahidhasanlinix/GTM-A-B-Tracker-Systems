@@ -2,17 +2,6 @@
 .DS_Store
 Thumbs.db
 
-# Editors
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Archives and generated outputs
-*.zip
-*.tar.gz
-*.skill
-
 # Environment and secrets
 .env
 .env.*
